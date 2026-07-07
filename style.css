@@ -1,0 +1,223 @@
+/* Custom Variable Palette for Aesthetic Colors */
+:root {
+    --bg-color: #FBF9F6;       /* Soft warm off-white */
+    --text-main: #2C302E;      /* Deep charcoal */
+    --text-muted: #6B706E;     /* Soft slate grey */
+    --accent-color: #D4A373;   /* Muted warm terracotta */
+    --blob-color: #E9EDC9;     /* Soft sage green accent */
+    --font-serif: 'Playfair Display', serif;
+    --font-sans: 'Plus Jakarta Sans', sans-serif;
+}
+
+/* Reset and Core Rules */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: var(--bg-color);
+    color: var(--text-main);
+    font-family: var(--font-sans);
+    overflow-x: hidden;
+    min-height: 100vh;
+}
+
+/* Navbar Formatting */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 30px 8%;
+}
+
+.logo {
+    font-size: 24px;
+    font-weight: 600;
+    letter-spacing: -0.5px;
+}
+
+.logo span {
+    color: var(--accent-color);
+}
+
+.nav-links {
+    display: flex;
+    gap: 40px;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: var(--text-muted);
+    font-size: 15px;
+    font-weight: 500;
+    transition: color 0.3s ease;
+}
+
+.nav-links a:hover, .nav-links a.active {
+    color: var(--text-main);
+}
+
+.nav-cta {
+    text-decoration: none;
+    color: var(--text-main);
+    font-size: 15px;
+    font-weight: 600;
+    border-bottom: 2px solid var(--accent-color);
+    padding-bottom: 2px;
+}
+
+/* Hero Section Layout */
+.hero-container {
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    align-items: center;
+    padding: 40px 8% 80px 8%;
+    gap: 60px;
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+/* Content Column Styling */
+.hero-content {
+    max-width: 580px;
+}
+
+.tagline {
+    font-size: 14px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: var(--accent-color);
+    display: inline-block;
+    margin-bottom: 15px;
+}
+
+.headline {
+    font-family: var(--font-serif);
+    font-size: 52px;
+    font-weight: 600;
+    line-height: 1.2;
+    margin-bottom: 20px;
+}
+
+.headline em {
+    font-weight: 400;
+    color: var(--accent-color);
+}
+
+.description {
+    font-size: 16px;
+    line-height: 1.7;
+    color: var(--text-muted);
+    margin-bottom: 35px;
+}
+
+/* Buttons Formatting */
+.cta-group {
+    display: flex;
+    gap: 20px;
+    align-items: center;
+}
+
+.btn-primary {
+    text-decoration: none;
+    background-color: var(--text-main);
+    color: var(--bg-color);
+    padding: 14px 32px;
+    border-radius: 50px;
+    font-size: 15px;
+    font-weight: 500;
+    transition: transform 0.2s, background-color 0.2s;
+}
+
+.btn-primary:hover {
+    background-color: #1a1c1b;
+    transform: translateY(-2px);
+}
+
+.btn-secondary {
+    text-decoration: none;
+    color: var(--text-main);
+    font-size: 15px;
+    font-weight: 600;
+    padding: 14px 20px;
+    transition: color 0.2s;
+}
+
+.btn-secondary:hover {
+    color: var(--accent-color);
+}
+
+/* Aesthetic Image Column Styling */
+.hero-image-wrapper {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.hero-img {
+    width: 100%;
+    max-width: 450px;
+    height: 550px;
+    object-fit: cover;
+    border-radius: 160px 160px 20px 20px; /* Elegant arched top geometry */
+    z-index: 2;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.04);
+}
+
+/* Decorative backdrop color splash */
+.image-bg-blob {
+    position: absolute;
+    width: 320px;
+    height: 320px;
+    background-color: var(--blob-color);
+    border-radius: 50%;
+    bottom: -10px;
+    left: -20px;
+    z-index: 1;
+    filter: blur(20px);
+    opacity: 0.7;
+}
+
+/* Responsive Fluid Adjustments */
+@media (max-width: 992px) {
+    .hero-container {
+        grid-template-columns: 1fr;
+        text-align: center;
+        gap: 50px;
+        padding-top: 20px;
+    }
+    
+    .hero-content {
+        max-width: 100%;
+        margin: 0 auto;
+    }
+    
+    .cta-group {
+        justify-content: center;
+    }
+
+    .hero-img {
+        max-width: 400px;
+        height: 480px;
+    }
+
+    .image-bg-blob {
+        left: 15%;
+    }
+}
+
+@media (max-width: 576px) {
+    .navbar {
+        padding: 20px 5%;
+    }
+    .nav-links {
+        display: none; /* Simplifies layout for mobile devices */
+    }
+    .headline {
+        font-size: 38px;
+    }
+}
